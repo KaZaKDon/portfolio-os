@@ -104,14 +104,19 @@ export default function ProjectGallery({ project }) {
         <>
             <div className="project-viewer">
                 <div className="project-viewer__top">
-                    <h2 className="project-viewer__title">{project.title}</h2>
+                    <h1 className="project-viewer__title">{project.title}</h1>
 
                     <p className="project-viewer__description">
                         {project.shortDescription}
                     </p>
+                    {project.description && project.description !== project.shortDescription && (
+                        <p className="project-viewer__description project-viewer__description--full">
+                            {project.description}
+                        </p>
+                    )}
                     {project.features && (
                         <div className="project-features">
-                            <div className="project-features-title">Key features</div>
+                            <div className="project-features-title">Возможности</div>
 
                             <ul className="project-features-list">
                                 {project.features.map((feature, index) => (
@@ -136,7 +141,7 @@ export default function ProjectGallery({ project }) {
                                     rel="noreferrer"
                                     className="gallery-btn gallery-btn--primary"
                                 >
-                                    Demo
+                                    Открыть сайт
                                 </a>
                             )}
 
@@ -180,8 +185,9 @@ export default function ProjectGallery({ project }) {
                                 >
                                     <img
                                         src={activeShot}
-                                        alt={`${project.title} screenshot ${activeIndex + 1}`}
+                                        alt={activeIndex === 0 && project.imageAlt ? project.imageAlt : `Скриншот проекта ${project.title}, экран ${activeIndex + 1}`}
                                         className="project-viewer__image"
+                                        decoding="async"
                                     />
                                 </button>
 
@@ -213,7 +219,9 @@ export default function ProjectGallery({ project }) {
                                         >
                                             <img
                                                 src={shot}
-                                                alt={`${project.title} preview ${index + 1}`}
+                                                alt={`Миниатюра проекта ${project.title}, экран ${index + 1}`}
+                                                loading="lazy"
+                                                decoding="async"
                                             />
                                         </button>
                                     ))}
@@ -262,8 +270,9 @@ export default function ProjectGallery({ project }) {
 
                         <img
                             src={activeShot}
-                            alt={`${project.title} fullscreen screenshot ${activeIndex + 1}`}
+                            alt={`Скриншот проекта ${project.title}, экран ${activeIndex + 1}`}
                             className="fullscreen-image"
+                            decoding="async"
                         />
 
                         {screenshots.length > 1 && (

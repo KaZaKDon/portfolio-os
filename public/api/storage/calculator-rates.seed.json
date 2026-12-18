@@ -1,0 +1,23 @@
+{
+  "profiles": {
+    "junior": {
+      "simple": 1000,
+      "medium": 3000,
+      "hard": 6000,
+      "pro": 10000
+    },
+    "middle": {
+      "simple": 3000,
+      "medium": 8000,
+      "hard": 15000,
+      "pro": 30000
+    },
+    "senior": {
+      "simple": 8000,
+      "medium": 16000,
+      "hard": 32000,
+      "pro": 60000
+    }
+  },
+  "updatedAt": "2026-08-30T00:00:00+02:00"
+}

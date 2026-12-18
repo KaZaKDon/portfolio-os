@@ -96,7 +96,7 @@ export default function Window({
                             e.stopPropagation();
                             onMinimize?.();
                         }}
-                        aria-label="Minimize"
+                        aria-label="Свернуть окно"
                     >
                         —
                     </button>
@@ -108,7 +108,7 @@ export default function Window({
                             e.stopPropagation();
                             onMaximize?.();
                         }}
-                        aria-label="Maximize"
+                        aria-label="Развернуть окно"
                     >
                         ▢
                     </button>
@@ -120,7 +120,7 @@ export default function Window({
                             e.stopPropagation();
                             onClose?.();
                         }}
-                        aria-label="Close"
+                        aria-label="Закрыть окно"
                     >
                         ✕
                     </button>

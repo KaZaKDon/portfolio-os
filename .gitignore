@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Runtime data created by the portfolio admin
+public/api/storage/projects.json
+public/api/storage/admin.json
+public/api/storage/calculator-rates.json
+public/uploads/projects/*
+!public/uploads/projects/.gitkeep

@@ -11,14 +11,8 @@ import ProfileWindow from "./windows/ProfileWindow";
 import ResumeWindow from "./windows/ResumeWindow";
 import ContactWindow from "./windows/ContactWindow";
 import ProjectsWindow from "./windows/ProjectsWindow";
-import ProjectEstimatorWindow from "./windows/ProjectEstimatorWindow";
-import ProjectMessengerWindow from "./windows/ProjectMessengerWindow";
-import ProjectMuseumWindow from "./windows/ProjectMuseumWindow";
-import ProjectInspiredWindow from "./windows/ProjectInspiredWindow";
-import ProjectStudioWindow from "./windows/ProjectStudioWindow";
-import ProjectHotelWindow from "./windows/ProjectHotelWindow";
-import ProjectFishingWindow from "./windows/ProjectFishingWindow";
-import ProjectGoStudyWindow from "./windows/ProjectGoStudyWindow";
+import ProjectGallery from "./components/ProjectGallery";
+import { setHomeBrowserTitle, setProjectBrowserTitle } from "../../seo/browserSeo";
 
 import "./desktop.css";
 
@@ -26,8 +20,8 @@ function WelcomeContent({ onOpenProjects, onOpenResume, onOpenContact }) {
     return (
         <div className="welcome">
             <div className="w-top">
-                <div className="w-title">Добро пожаловать</div>
-                <div className="w-role">Дмитрий Внуков — Fullstack JavaScript-разработчик</div>
+                <h1 className="w-title">Дмитрий Внуков — Fullstack-разработчик</h1>
+                <div className="w-role">Fullstack JavaScript-разработчик</div>
                 <div className="w-sub">React + Node.js • Приложения реального времени • Удалённая работа</div>
                 <div className="w-badge">🟢 Доступен для удалённой работы</div>
             </div>
@@ -84,42 +78,23 @@ export default function Desktop() {
         });
     }
 
-    function openEstimator() {
+    function openProject(project) {
+        const slug = project.slug || project.id;
+        const path = `/projects/${slug}/`;
+        if (window.location.pathname !== path) {
+            window.history.pushState({ projectId: project.id }, "", path);
+        }
+        setProjectBrowserTitle(project);
         openWindow({
-            type: WINDOW_TYPES.PROJECT_ESTIMATOR,
-            title: "Сметчик",
+            type: WINDOW_TYPES.PROJECT,
+            title: project.title,
             icon: "project",
             x: 240,
             y: 120,
             w: 720,
-            h: 520,
-            singletonKey: "PROJECT_ESTIMATOR",
-        });
-    }
-
-    function openMessenger() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_MESSENGER,
-            title: "Мессенджер",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 520,
-            singletonKey: "PROJECT_MESSENGER",
-        });
-    }
-
-    function openMuseum() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_MUSEUM,
-            title: "Музей",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 520,
-            singletonKey: "PROJECT_MUSEUM",
+            h: 720,
+            singletonKey: `PROJECT_${project.id}`,
+            payload: { project },
         });
     }
 
@@ -163,71 +138,6 @@ export default function Desktop() {
         });
     }
 
-    function openInspired() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_INSPIRED,
-            title: "Inspired Store",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 720,
-            singletonKey: "PROJECT_INSPIRED",
-        });
-    }
-
-    function openStudio() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_STUDIO,
-            title: "Студия",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 720,
-            singletonKey: "PROJECT_STUDIO",
-        });
-    }
-
-    function openHotel() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_HOTEL,
-            title: "Сайт гостиницы",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 720,
-            singletonKey: "PROJECT_HOTEL",
-        });
-    }
-
-    function openFishing() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_FISHING,
-            title: "Рыбалка на Дону",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 720,
-            singletonKey: "PROJECT_FISHING",
-        });
-    }
-
-    function openGoStudy() {
-        openWindow({
-            type: WINDOW_TYPES.PROJECT_GOSTUDY,
-            title: "GoStudy",
-            icon: "project",
-            x: 240,
-            y: 120,
-            w: 720,
-            h: 720,
-            singletonKey: "PROJECT_GOSTUDY",
-        });
-    }
-
     useEffect(() => {
         function onKeyDown(e) {
             if (e.key === "Escape") {
@@ -236,11 +146,28 @@ export default function Desktop() {
         }
 
         window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
+        const reloadOnHistoryNavigation = () => window.location.reload();
+        window.addEventListener("popstate", reloadOnHistoryNavigation);
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("popstate", reloadOnHistoryNavigation);
+        };
     }, []);
 
+    function closeWindow(win) {
+        dispatch({ type: DesktopActions.CLOSE_WINDOW, id: win.id });
+        if (win.type === WINDOW_TYPES.PROJECT && window.location.pathname.startsWith("/projects/")) {
+            if (window.__PORTFOLIO_INITIAL_PROJECT__) {
+                window.location.assign("/");
+                return;
+            }
+            window.history.pushState({}, "", "/");
+            setHomeBrowserTitle();
+        }
+    }
+
     return (
-        <div
+        <main
             className="desktop"
             onMouseDown={() => dispatch({ type: DesktopActions.CLOSE_ALL_MENUS })}
         >
@@ -292,33 +219,10 @@ export default function Desktop() {
                     content = <ContactWindow />;
                 } else if (win.type === WINDOW_TYPES.PROJECTS) {
                     content = (
-                        <ProjectsWindow
-                            onOpenEstimator={openEstimator}
-                            onOpenMessenger={openMessenger}
-                            onOpenMuseum={openMuseum}
-                            onOpenInspired={openInspired}
-                            onOpenStudio={openStudio}
-                            onOpenHotel={openHotel}
-                            onOpenFishing={openFishing}
-                            onOpenGoStudy={openGoStudy}
-                        />
+                        <ProjectsWindow onOpenProject={openProject} />
                     );
-                } else if (win.type === WINDOW_TYPES.PROJECT_ESTIMATOR) {
-                    content = <ProjectEstimatorWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_MESSENGER) {
-                    content = <ProjectMessengerWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_MUSEUM) {
-                    content = <ProjectMuseumWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_INSPIRED) {
-                    content = <ProjectInspiredWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_STUDIO) {
-                    content = <ProjectStudioWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_HOTEL) {
-                    content = <ProjectHotelWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_FISHING) {
-                    content = <ProjectFishingWindow />;
-                } else if (win.type === WINDOW_TYPES.PROJECT_GOSTUDY) {
-                    content = <ProjectGoStudyWindow />;
+                } else if (win.type === WINDOW_TYPES.PROJECT) {
+                    content = <ProjectGallery project={win.payload?.project} />;
                 }
 
                 return (
@@ -329,9 +233,7 @@ export default function Desktop() {
                         onFocus={() =>
                             dispatch({ type: DesktopActions.FOCUS_WINDOW, id: win.id })
                         }
-                        onClose={() =>
-                            dispatch({ type: DesktopActions.CLOSE_WINDOW, id: win.id })
-                        }
+                        onClose={() => closeWindow(win)}
                         onMinimize={() =>
                             dispatch({ type: DesktopActions.TOGGLE_MINIMIZE, id: win.id })
                         }
@@ -359,6 +261,6 @@ export default function Desktop() {
                 }
                 onSelectWindow={handleSelectWindow}
             />
-        </div>
+        </main>
     );
 }

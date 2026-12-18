@@ -1,0 +1,294 @@
+[
+  {
+    "id": "inspired",
+    "title": "Inspired Store",
+    "shortDescription": "Интернет-магазин с современным интерфейсом, каталогом товаров и адаптивным дизайном.",
+    "description": "Проект интернет-магазина с акцентом на современный UI/UX, удобную навигацию и адаптивность. Реализованы страницы каталога, карточек товаров, фильтрация и структура, подходящая для масштабирования под реальные ecommerce-проекты.",
+    "features": [
+      "Каталог товаров и фильтрация",
+      "Адаптивный интерфейс",
+      "Карточки товаров",
+      "Современный UI/UX",
+      "Готовая структура для ecommerce"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "CSS"
+    ],
+    "preview": "/projects/inspired/desktop.webp",
+    "screenshots": [
+      "/projects/inspired/desktop.webp",
+      "/projects/inspired/desktop-tab.webp",
+      "/projects/inspired/desktop-zak.webp",
+      "/projects/inspired/mobile.webp",
+      "/projects/inspired/tablet.webp"
+    ],
+    "demoUrl": "",
+    "githubUrl": "https://github.com/KaZaKDon/Inspired",
+    "published": true,
+    "order": 0,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "museum",
+    "title": "Шолоховский край",
+    "shortDescription": "Интерактивная туристическая карта с историческими и природными объектами Шолоховского района.",
+    "description": "Интерактивный туристический проект, объединяющий карту достопримечательностей, исторических мест, музеев, памятников и природных объектов. Проект разработан с упором на адаптивность, удобство навигации и визуальную подачу информации.",
+    "features": [
+      "Интерактивная карта на Leaflet",
+      "Категории и фильтрация объектов",
+      "Информационные панели и модальные окна",
+      "Полная адаптация под мобильные устройства",
+      "Туристическая навигация и поиск"
+    ],
+    "stack": [
+      "JavaScript",
+      "Leaflet",
+      "HTML",
+      "CSS"
+    ],
+    "preview": "/projects/museum/museum-main.webp",
+    "screenshots": [
+      "/projects/museum/museum-main.webp",
+      "/projects/museum/museum-map.webp",
+      "/projects/museum/museum-place.webp",
+      "/projects/museum/museum-mobile.webp"
+    ],
+    "demoUrl": "https://krai.vkazakdon.ru",
+    "githubUrl": "https://github.com/KaZaKDon/museum",
+    "published": true,
+    "order": 1,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "messenger",
+    "title": "Realtime Messenger",
+    "shortDescription": "Интерфейс мессенджера с современным дизайном и системой общения в реальном времени.",
+    "description": "Проект интерфейса современного мессенджера с акцентом на UX, структуру чатов и адаптивный дизайн. Включает экран переписок, профиль пользователя и мобильную адаптацию.",
+    "features": [
+      "Интерфейс чатов",
+      "Современный UI мессенджера",
+      "Адаптивный дизайн",
+      "Профиль пользователя",
+      "Структура для realtime-приложений"
+    ],
+    "stack": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "preview": "/projects/messenger/messenger-main.webp",
+    "screenshots": [
+      "/projects/messenger/messenger-main.webp",
+      "/projects/messenger/messenger-chat.webp",
+      "/projects/messenger/messenger-profile.webp"
+    ],
+    "demoUrl": "",
+    "githubUrl": "https://github.com/KaZaKDon/messenger",
+    "published": true,
+    "order": 2,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "estimator",
+    "title": "Project Calculator",
+    "shortDescription": "Калькулятор оценки стоимости и сроков разработки проектов.",
+    "description": "Интерактивный калькулятор для предварительной оценки стоимости и сроков разработки веб-проектов. Реализована система выбора услуг, расчётов и адаптивный интерфейс.",
+    "features": [
+      "Расчёт стоимости проекта",
+      "Выбор услуг и функционала",
+      "Интерактивные формы",
+      "Адаптивный интерфейс",
+      "UI для коммерческих проектов"
+    ],
+    "stack": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "preview": "/projects/estimator/estimator-main.webp",
+    "screenshots": [
+      "/projects/estimator/estimator-main.webp",
+      "/projects/estimator/estimator-form.webp",
+      "/projects/estimator/estimator-result.webp",
+      "/projects/estimator/estimator-mobile.webp"
+    ],
+    "demoUrl": "https://vkazakdon.ru/calculator/",
+    "githubUrl": "https://github.com/KaZaKDon/frontend-cost-estimator",
+    "published": true,
+    "order": 3,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "hotel",
+    "title": "Hotel Booking Platform",
+    "shortDescription": "Сайт гостиницы с системой бронирования, каталогом номеров и адаптивным интерфейсом.",
+    "description": "Современный гостиничный сайт с акцентом на презентацию номеров, онлайн-бронирование и удобство пользователей. Реализованы адаптивные страницы, формы бронирования, карточки номеров и административный интерфейс для управления заявками.",
+    "features": [
+      "Каталог гостиничных номеров",
+      "Интерактивная форма бронирования",
+      "Полная адаптация под мобильные устройства",
+      "Административная панель",
+      "Современный интерфейс для гостиничного бизнеса"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "CSS"
+    ],
+    "preview": "/projects/hotel/hotel-main.webp",
+    "screenshots": [
+      "/projects/hotel/hotel-main.webp",
+      "/projects/hotel/hotel-rooms.webp",
+      "/projects/hotel/hotel-booking.webp",
+      "/projects/hotel/hotel-mobile.webp"
+    ],
+    "demoUrl": "https://hotel.vkazakdon.ru",
+    "githubUrl": "",
+    "published": true,
+    "order": 4,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "fishing",
+    "title": "Don Fishing",
+    "shortDescription": "Атмосферная игра про рыбалку с механикой заброса, натяжением лески и системой ловли рыбы.",
+    "description": "Игровой проект, посвящённый рыбалке на Дону. Игрок может путешествовать между локациями, ловить рыбу с использованием механики натяжения и подсечки, улучшать снасти и исследовать атмосферные природные места.",
+    "features": [
+      "Механика заброса и вываживания",
+      "Система натяжения лески",
+      "Интерактивная карта локаций",
+      "Система улучшения снастей",
+      "Адаптивный игровой интерфейс"
+    ],
+    "stack": [
+      "React",
+      "JavaScript",
+      "Game UI",
+      "CSS"
+    ],
+    "preview": "/projects/fishing/fishing-main.webp",
+    "screenshots": [
+      "/projects/fishing/fishing-main.webp",
+      "/projects/fishing/fishing-map.webp",
+      "/projects/fishing/fishing-gameplay.webp",
+      "/projects/fishing/fishing-inventory.webp"
+    ],
+    "demoUrl": "",
+    "githubUrl": "",
+    "published": true,
+    "order": 5,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "studio",
+    "title": "VKazakDon Studio",
+    "shortDescription": "Сайт веб-студии с услугами, портфолио, калькулятором стоимости и формой связи с клиентами.",
+    "description": "Сайт VKazakDon Studio разработан для презентации услуг веб-разработки, выполненных проектов и удобного взаимодействия с клиентами. В проекте реализованы структурированная подача услуг, портфолио, калькулятор предварительной стоимости, формы обратной связи и адаптивный интерфейс.",
+    "features": [
+      "Презентация услуг веб-разработки",
+      "Каталог выполненных проектов",
+      "Калькулятор предварительной стоимости",
+      "Формы связи с клиентами",
+      "Адаптивный интерфейс"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "CSS"
+    ],
+    "preview": "/projects/external/studioMain.webp",
+    "screenshots": [
+      "/projects/external/studioMain.webp",
+      "/projects/external/studioServices.webp",
+      "/projects/external/studioProjects.webp",
+      "/projects/external/studioForm.webp"
+    ],
+    "demoUrl": "https://vkazakdon.ru",
+    "githubUrl": "",
+    "published": true,
+    "order": 6,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "nativeplaces",
+    "title": "Native Places",
+    "shortDescription": "Интерактивная платформа для поиска достопримечательностей, мест отдыха, туристических маршрутов, жилья и рыбалки на одной карте.",
+    "description": "Native Places — географическая платформа, объединяющая туризм, отдых, краеведение, размещение объявлений и поиск интересных мест на одной интерактивной карте. Пользователи могут изучать объекты, сохранять избранные места, составлять маршруты, вести заметки и взаимодействовать через личный кабинет. Архитектура проекта предусматривает развитие пользовательского контента, модерации и дополнительных сервисов.",
+    "features": [
+      "Интерактивная карта с категориями объектов",
+      "Личный кабинет и избранные места",
+      "Создание маршрутов и планирование поездок",
+      "Достопримечательности и туристические объекты",
+      "Поиск жилья и мест отдыха",
+      "Сообщения и система поддержки",
+      "Адаптивный интерфейс",
+      "Масштабируемая архитектура"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "CSS",
+      "Leaflet",
+      "PHP"
+    ],
+    "preview": "/projects/nativeplaces/nativeplacesMain.webp",
+    "screenshots": [
+      "/projects/nativeplaces/nativeplacesMain.webp",
+      "/projects/nativeplaces/nativeplacesServices.webp",
+      "/projects/nativeplaces/nativeplacesMap.webp",
+      "/projects/nativeplaces/nativeplacesForm.webp"
+    ],
+    "demoUrl": "https://native-places.ru",
+    "githubUrl": "",
+    "published": true,
+    "order": 7,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  },
+  {
+    "id": "gostudy",
+    "title": "GoStudy",
+    "shortDescription": "Онлайн-платформа для репетиторов и учеников с личными кабинетами, расписанием, домашними заданиями и виртуальным классом.",
+    "description": "GoStudy — образовательная платформа, объединяющая преподавателей и учеников. Проект включает регистрацию, личные кабинеты, управление расписанием, домашними заданиями, учебными материалами, системой сообщений и виртуальным классом для проведения занятий.",
+    "features": [
+      "Личный кабинет ученика",
+      "Личный кабинет преподавателя",
+      "Расписание занятий",
+      "Домашние задания",
+      "Учебные материалы",
+      "Сообщения и уведомления",
+      "Виртуальный класс",
+      "Адаптивный интерфейс"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "CSS"
+    ],
+    "preview": "/projects/gostudy/gostudy-main.webp",
+    "screenshots": [
+      "/projects/gostudy/gostudy-main.webp",
+      "/projects/gostudy/gostudy-student.webp",
+      "/projects/gostudy/gostudy-teacher.webp",
+      "/projects/gostudy/gostudy-mobile.webp"
+    ],
+    "demoUrl": "https://vkazakdon.ru/gostudy/",
+    "githubUrl": "",
+    "published": true,
+    "order": 8,
+    "createdAt": "2026-08-30T00:00:00+02:00",
+    "updatedAt": "2026-08-30T00:00:00+02:00"
+  }
+]

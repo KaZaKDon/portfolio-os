@@ -8,15 +8,7 @@ export const WINDOW_TYPES = {
     RESUME: "RESUME",
     CONTACT: "CONTACT",
     PROJECTS: "PROJECTS",
-    PROJECT_ESTIMATOR: "PROJECT_ESTIMATOR",
-    PROJECT_MESSENGER: "PROJECT_MESSENGER",
-    PROJECT_MUSEUM: "PROJECT_MUSEUM",
-    PROJECT_INSPIRED: "PROJECT_INSPIRED",
-    PROJECT_STUDIO: "PROJECT_STUDIO",
-    PROJECT_HOTEL: "PROJECT_HOTEL",
-    PROJECT_FISHING: "PROJECT_FISHING",
-    PROJECT_NATIVEPLACES: "PROJECT_NATIVEPLACES",
-    PROJECT_GOSTUDY: "PROJECT_GOSTUDY",
+    PROJECT: "PROJECT",
 };
 
 export function createWindow({
@@ -56,19 +48,29 @@ export function createWindow({
 }
 
 export function initialDesktopState() {
-    // Стартуем только с Welcome (как ты просил)
-    const welcome = createWindow({
-        type: WINDOW_TYPES.WELCOME,
-        title: "Welcome",
-        icon: "welcome",
-        x: 220,
-        y: 110,
-        w: 520,
-        h: 360,
-        singletonKey: "WELCOME",
-    });
-
-    const windows = [welcome];
+    const initialProject = window.__PORTFOLIO_INITIAL_PROJECT__;
+    const windows = initialProject
+        ? [createWindow({
+            type: WINDOW_TYPES.PROJECT,
+            title: initialProject.title,
+            icon: "project",
+            x: 240,
+            y: 80,
+            w: 760,
+            h: 720,
+            singletonKey: `PROJECT_${initialProject.id}`,
+            payload: { project: initialProject },
+        })]
+        : [createWindow({
+            type: WINDOW_TYPES.WELCOME,
+            title: "Welcome",
+            icon: "welcome",
+            x: 220,
+            y: 110,
+            w: 520,
+            h: 360,
+            singletonKey: "WELCOME",
+        })];
 
     // z indices
     let zCounter = 1;
@@ -79,7 +81,7 @@ export function initialDesktopState() {
     return {
         windowsById: Object.fromEntries(windows.map((w) => [w.id, w])),
         order: windows.map((w) => w.id),
-        activeId: welcome.id,
+        activeId: windows[0].id,
         startMenuOpen: false,
         zCounter,
     };

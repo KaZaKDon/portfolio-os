@@ -1,16 +1,86 @@
-# React + Vite
+# VKazakDon Portfolio OS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивное портфолио в виде рабочего стола с серверной админкой для управления проектами.
 
-Currently, two official plugins are available:
+## Что реализовано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- проекты загружаются через PHP API, а не зашиты в компоненты React;
+- универсальная карточка и универсальное окно проекта;
+- вход и защищённая сессия администратора;
+- создание, редактирование, удаление, публикация и сортировка проектов;
+- загрузка JPEG, PNG и WebP (до 8 МБ, не более 12 файлов за один раз);
+- встроенная копия исходных проектов на случай временной недоступности API;
+- первоначальные 9 проектов автоматически переносятся в серверное хранилище при первом запросе.
+- ставки Junior, Middle и Senior для калькулятора редактируются в этой же админке;
+- публичный API ставок доступен калькулятору на основном сайте.
+- каждый опубликованный проект получает индексируемую страницу `/projects/{slug}/`;
+- SEO-заголовок, описание, адрес страницы и подпись изображения редактируются в админке;
+- `sitemap.xml` автоматически формируется из опубликованных проектов;
+- админка закрыта от индексации, неизвестные адреса возвращают настоящий HTTP 404;
+- фон переведён в WebP, для социальных сетей подготовлено изображение 1200×630.
 
-## React Compiler
+## Локальный запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+В режиме Vite публичная часть использует встроенную копию проектов. Для полной проверки админки нужен Apache или Nginx с PHP 8.1+.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Сборка и публикация
+
+```bash
+npm run lint
+npm run test:seo
+```
+
+Загрузите **содержимое** папки `dist` в корень сайта. На сервере нужны:
+
+- Apache с `mod_rewrite` и PHP 8.1+;
+- PHP-расширения `mbstring` и `fileinfo`;
+- право PHP на запись в `api/storage` и `uploads/projects`.
+
+Админка откроется по адресу:
+
+```text
+https://portfolio.vkazakdon.ru/admin
+```
+
+При первом входе создайте логин и пароль. Одноразовый ключ установки:
+
+```text
+portfolio-Q7m4-Xp9v-L2k8-R5d3
+```
+
+После создания администратора ключ перестаёт действовать. Пароль должен содержать не менее 12 символов.
+
+## Важно при обновлении сайта
+
+Не удаляйте на сервере:
+
+- `api/storage/projects.json` — проекты и их описания;
+- `api/storage/admin.json` — учётная запись администратора;
+- `api/storage/calculator-rates.json` — актуальные ставки калькулятора;
+- `uploads/projects` — загруженные изображения.
+
+Перед обновлением сайта рекомендуется сохранить эти элементы. Исходные данные закрыты от прямого доступа правилами `.htaccess`.
+
+После загрузки проверьте:
+
+```text
+https://portfolio.vkazakdon.ru/
+https://portfolio.vkazakdon.ru/admin
+https://portfolio.vkazakdon.ru/sitemap.xml
+https://portfolio.vkazakdon.ru/robots.txt
+https://portfolio.vkazakdon.ru/projects/gostudy/
+```
+
+При первом запросе старые проекты безопасно дополняются SEO-полями. Существующие изображения, ставки и учётная запись администратора сохраняются.
+
+## Проверки
+
+```bash
+npm run lint
+npm run test:seo
+```

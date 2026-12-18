@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex home.php
+
+RewriteEngine On
+RewriteRule ^api/ - [L]
+RewriteRule ^uploads/ - [L]
+
+RewriteCond %{THE_REQUEST} \s/+home\.php[\s?] [NC]
+RewriteRule ^home\.php$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+sitemap\.php[\s?] [NC]
+RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L]
+
+RewriteRule ^$ home.php [L]
+RewriteRule ^admin/?$ admin.php [L,QSA]
+RewriteRule ^projects/([a-z0-9-]+)/?$ project.php?slug=$1 [L,QSA,NC]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
+
+<FilesMatch "(^\.|\.(json|lock|log|md)$)">
+  Require all denied
+</FilesMatch>

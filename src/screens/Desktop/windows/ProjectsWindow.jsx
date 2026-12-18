@@ -1,81 +1,36 @@
 import "./project-window.css";
-import { projects } from "../../../data/projects";
+import { useProjects } from "../../../context/ProjectsContext";
 
-export default function ProjectsWindow({
-    onOpenEstimator,
-    onOpenMessenger,
-    onOpenMuseum,
-    onOpenInspired,
-    onOpenStudio,
-    onOpenHotel,
-    onOpenFishing, // 👈 добавили
-    onOpenNativeplaces,
-    onOpenGoStudy
-}) {
+export default function ProjectsWindow({ onOpenProject }) {
+    const { projects, loading, usingFallback } = useProjects();
+
     const handleOpenProject = (project) => {
-        if (project.actionType !== "window") return;
-
-        if (project.actionKey === "estimator" && onOpenEstimator) {
-            onOpenEstimator();
-            return;
-        }
-
-        if (project.actionKey === "messenger" && onOpenMessenger) {
-            onOpenMessenger();
-            return;
-        }
-
-        if (project.actionKey === "museum" && onOpenMuseum) {
-            onOpenMuseum();
-            return;
-        }
-
-        if (project.actionKey === "inspired" && onOpenInspired) {
-            onOpenInspired();
-            return;
-        }
-
-        if (project.actionKey === "studio" && onOpenStudio) {
-            onOpenStudio();
-            return;
-        }
-
-        if (project.actionKey === "hotel" && onOpenHotel) {
-            onOpenHotel();
-            return;
-        }
-
-        if (project.actionKey === "fishing" && onOpenFishing) {
-            onOpenFishing();
-            return;
-        }
-
-        if (project.actionKey === "nativeplaces" && onOpenNativeplaces) {
-            onOpenNativeplaces();
-            return;
-        }
-
-        if (project.actionKey === "gostudy" && onOpenGoStudy) {
-            onOpenGoStudy();
-            return;
-        }
+        onOpenProject?.(project);
     };
 
     return (
         <div className="projects-window">
-            <div className="pw-projects-title">Проекты</div>
+            <h1 className="pw-projects-title">Проекты</h1>
             <div className="pw-projects-sub">
-                Основные проекты портфолио
+                {loading ? "Загружаем проекты…" : "Основные проекты портфолио"}
             </div>
+
+            {usingFallback && (
+                <div className="projects-notice" role="status">
+                    Показана встроенная копия проектов. Серверное обновление временно недоступно.
+                </div>
+            )}
 
             <div className="projects-list">
                 {projects.map((project) => (
-                    <div className="project-card" key={project.id}>
+                    <article className="project-card" key={project.id}>
                         {project.preview ? (
                             <img
                                 src={project.preview}
                                 className="project-preview"
-                                alt={project.title}
+                                alt={project.imageAlt || `Главный экран проекта ${project.title}`}
+                                loading="lazy"
+                                decoding="async"
                             />
                         ) : (
                             <div className="project-preview project-preview--empty">
@@ -84,9 +39,9 @@ export default function ProjectsWindow({
                         )}
 
                         <div className="project-card-head">
-                            <div className="project-card-title">
+                            <h2 className="project-card-title">
                                 {project.title}
-                            </div>
+                            </h2>
 
                             <div className="project-card-tags">
                                 {project.stack?.map((tag) => (
@@ -100,13 +55,16 @@ export default function ProjectsWindow({
                         </div>
 
                         <div className="project-card-actions">
-                            <button
+                            <a
                                 className="project-btn primary"
-                                onClick={() => handleOpenProject(project)}
-                                type="button"
+                                href={`/projects/${project.slug || project.id}/`}
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    handleOpenProject(project);
+                                }}
                             >
                                 Открыть
-                            </button>
+                            </a>
 
                             {project.demoUrl && (
                                 <a
@@ -130,7 +88,7 @@ export default function ProjectsWindow({
                                 </a>
                             )}
                         </div>
-                    </div>
+                    </article>
                 ))}
             </div>
         </div>

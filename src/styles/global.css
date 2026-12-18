@@ -10,3 +10,36 @@ body {
     overflow: hidden;
     /* запрещаем скролл страницы (у нас "десктоп") */
 }
+
+.seo-shell {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow: auto;
+    padding: clamp(28px, 6vw, 76px);
+    background: #10182b;
+    color: #eef3ff;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.seo-shell a { color: #91b3ff; }
+.seo-shell h1 { max-width: 920px; margin: 8px 0 18px; font-size: clamp(32px, 6vw, 64px); line-height: 1.06; }
+.seo-shell h2 { margin: 0 0 12px; }
+.seo-shell p, .seo-shell li { color: #bdc9df; line-height: 1.65; }
+.seo-hero { max-width: 920px; margin: 0 auto 48px; }
+.seo-eyebrow { color: #7ea5ff !important; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.seo-projects, .seo-project-page > article, .seo-breadcrumb, .seo-footer { max-width: 1100px; margin-right: auto; margin-left: auto; }
+.seo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+.seo-card { padding: 22px; border: 1px solid #30415f; border-radius: 16px; background: #17223a; }
+.seo-card h2 { font-size: 20px; }
+.seo-card a { text-decoration: none; }
+.seo-footer { padding: 36px 0 12px; }
+.seo-breadcrumb { display: flex; gap: 10px; margin-bottom: 32px; color: #8fa0bc; }
+.seo-project-image { display: block; width: 100%; max-height: 640px; margin: 0 0 36px; border-radius: 18px; object-fit: contain; background: #0a1020; }
+.seo-project-page section { margin: 30px 0; }
+.seo-tags { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; list-style: none; }
+.seo-tags li { padding: 7px 11px; border: 1px solid #3b527b; border-radius: 999px; background: #1b2a48; }
+.seo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.seo-actions a { padding: 11px 16px; border-radius: 10px; background: #3569e8; color: #fff; font-weight: 700; text-decoration: none; }
+.seo-admin-loading { min-height: 100vh; display: grid; place-content: center; padding: 24px; text-align: center; font-family: Inter, system-ui, sans-serif; }

@@ -27,6 +27,10 @@
     color: rgba(17, 17, 17, 0.82);
 }
 
+.project-viewer__description--full {
+    color: rgba(17, 17, 17, 0.68);
+}
+
 .project-viewer__tags {
     display: flex;
     flex-wrap: wrap;
@@ -328,6 +332,11 @@
 
     .gallery-btn {
         min-width: 104px;
+    }
+
+    .fullscreen-nav {
+        opacity: 1;
+        pointer-events: auto;
     }
 }
 
